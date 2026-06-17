@@ -1,58 +1,171 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Inventory Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel + Inertia.js + React inventory management application for managing products, stock, warehouses, suppliers, customers, and operational audit trails through a clean SaaS-style admin dashboard.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3
+- Laravel 13
+- Inertia.js
+- React 18
+- Vite
+- Tailwind CSS
+- `spatie/laravel-permission` for roles and permissions
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Current Scope
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The application currently includes:
 
-## Learning Laravel
+- Dashboard with inventory summary cards and operational tables
+- Product management
+- Category, brand, and unit management
+- Warehouse management
+- Supplier and customer management
+- Inventory stock visibility by warehouse
+- Stock adjustment posting flow
+- Inventory movement history
+- Audit logs
+- User management with role-based access control
+- Settings management
+- Redesigned SaaS-style auth and admin UI
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Roles
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Seeded roles:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- `super-admin`
+- `admin-manager`
+- `warehouse-staff`
+- `viewer-auditor`
 
-## Agentic Development
+Permissions are enforced in Laravel routes and the UI only shows features the signed-in user can access.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Authentication Notes
 
-```bash
-composer require laravel/boost --dev
+- Self-registration is currently disabled.
+- Login is limited to active users.
+- The seeded admin user is:
 
-php artisan boost:install
+```txt
+Email: admin@example.com
+Password: password
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Change this password after first login in any non-local environment.
 
-## Contributing
+## Getting Started
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Install dependencies
 
-## Code of Conduct
+```bash
+composer install
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Configure environment
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Update your database settings in `.env`.
+
+### 3. Run migrations and seeders
+
+```bash
+php artisan migrate --seed
+```
+
+### 4. Start development servers
+
+Option A:
+
+```bash
+composer run dev
+```
+
+Option B:
+
+```bash
+php artisan serve
+npm run dev
+```
+
+## Useful Commands
+
+```bash
+php artisan migrate
+php artisan migrate:fresh --seed
+php artisan test
+./vendor/bin/pint
+npm run dev
+npm run build
+```
+
+## Project Structure
+
+```txt
+app/
+  Actions/
+  Enums/
+  Http/
+    Controllers/
+    Requests/
+    Middleware/
+  Models/
+  Services/
+  Support/
+
+database/
+  migrations/
+  seeders/
+
+resources/
+  css/
+  js/
+    Components/
+    Layouts/
+    Pages/
+
+routes/
+  web.php
+  auth.php
+```
+
+## Key Behavior
+
+- Root path redirects to the dashboard.
+- Protected routes require authentication and an active user.
+- Stock adjustments drive inventory changes and movement history.
+- Audit logs record key create, update, and adjustment actions.
+- Negative inventory behavior is controlled through settings.
+- Low-stock indicators are available in inventory views and dashboard summaries.
+
+## Frontend Notes
+
+The UI uses a consistent dark SaaS admin style across:
+
+- dashboard pages
+- CRUD list and form screens
+- auth pages
+
+Shared UI building blocks live in `resources/js/Components/App` and shared page wrappers live in `resources/js/Pages/Shared`.
+
+## Testing
+
+Run the test suite with:
+
+```bash
+php artisan test
+```
+
+Build the frontend with:
+
+```bash
+npm run build
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is built on Laravel and follows the MIT license model used by the framework unless your deployment or organization applies different internal terms.
