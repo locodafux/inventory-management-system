@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: dark;
+        --app-bg: 9 14 24;
+        --app-surface: 15 23 37;
+        --app-surface-elevated: 30 41 59;
+        --app-border: 51 65 85;
+        --app-text: 226 232 240;
+        --app-text-muted: 148 163 184;
+        --app-accent: 59 130 246;
+    }
+
+    * {
+        @apply border-slate-700;
+    }
+
+    html {
+        @apply bg-slate-950;
+    }
+
+    body {
+        @apply bg-slate-950 text-slate-100 antialiased;
+        font-family:
+            "IBM Plex Sans",
+            ui-sans-serif,
+            system-ui,
+            sans-serif;
+        background-image:
+            radial-gradient(circle at top left, rgba(30, 41, 59, 0.55), transparent 34%),
+            radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.9), transparent 42%);
+        min-height: 100vh;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: inherit;
+        @apply font-semibold tracking-tight text-slate-50;
+    }
+
+    ::selection {
+        @apply bg-blue-500/30 text-slate-50;
+    }
+
+    input,
+    select,
+    textarea {
+        @apply rounded-lg;
+    }
+}

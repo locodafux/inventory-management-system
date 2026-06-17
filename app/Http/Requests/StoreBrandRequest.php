@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Enums\RecordStatus;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class StoreBrandRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user()->can('manage_brands');
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255', Rule::unique('brands', 'name')],
+            'description' => ['nullable', 'string'],
+            'status' => ['required', Rule::enum(RecordStatus::class)],
+        ];
+    }
+}
