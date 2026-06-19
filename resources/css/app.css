@@ -4,35 +4,56 @@
 
 @layer base {
     :root {
+        color-scheme: light;
+        --app-bg: 244 247 251;
+        --app-bg-accent: 226 232 240;
+        --app-surface: 255 255 255;
+        --app-surface-elevated: 248 250 252;
+        --app-border: 214 223 233;
+        --app-text: 15 23 42;
+        --app-text-muted: 71 85 105;
+        --app-accent: 37 99 235;
+    }
+
+    .dark {
         color-scheme: dark;
-        --app-bg: 9 14 24;
-        --app-surface: 15 23 37;
+        --app-bg: 15 23 42;
+        --app-bg-accent: 30 41 59;
+        --app-surface: 15 23 42;
         --app-surface-elevated: 30 41 59;
         --app-border: 51 65 85;
         --app-text: 226 232 240;
         --app-text-muted: 148 163 184;
-        --app-accent: 59 130 246;
+        --app-accent: 96 165 250;
     }
 
     * {
-        @apply border-slate-700;
+        @apply border-slate-200 dark:border-slate-700;
     }
 
     html {
-        @apply bg-slate-950;
+        background-color: rgb(var(--app-bg));
     }
 
     body {
-        @apply bg-slate-950 text-slate-100 antialiased;
+        color: rgb(var(--app-text));
+        background-color: rgb(var(--app-bg));
         font-family:
             "IBM Plex Sans",
             ui-sans-serif,
             system-ui,
             sans-serif;
         background-image:
-            radial-gradient(circle at top left, rgba(30, 41, 59, 0.55), transparent 34%),
-            radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.9), transparent 42%);
+            radial-gradient(circle at top left, rgba(var(--app-bg-accent), 0.7), transparent 28%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
         min-height: 100vh;
+        @apply antialiased transition-colors duration-200;
+    }
+
+    .dark body {
+        background-image:
+            radial-gradient(circle at top left, rgba(var(--app-bg-accent), 0.45), transparent 26%),
+            linear-gradient(180deg, rgba(15, 23, 42, 0.28), rgba(15, 23, 42, 0));
     }
 
     h1,
@@ -40,16 +61,24 @@
     h3,
     h4 {
         font-family: inherit;
-        @apply font-semibold tracking-tight text-slate-50;
+        color: rgb(var(--app-text));
+        @apply font-semibold tracking-tight;
     }
 
     ::selection {
-        @apply bg-blue-500/30 text-slate-50;
+        @apply bg-blue-500/20 text-slate-950 dark:text-slate-50;
     }
 
     input,
     select,
     textarea {
         @apply rounded-lg;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
     }
 }

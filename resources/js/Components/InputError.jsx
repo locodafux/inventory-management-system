@@ -1,10 +1,14 @@
+import FormHelperText from '@mui/material/FormHelperText';
+
 export default function InputError({ message, className = '', ...props }) {
     return message ? (
-        <p
+        <FormHelperText
             {...props}
-            className={'text-sm text-rose-400 ' + className}
+            error
+            className={className}
+            sx={{ mt: 1, mx: 0 }}
         >
             {message}
-        </p>
+        </FormHelperText>
     ) : null;
 }

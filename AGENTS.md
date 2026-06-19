@@ -746,7 +746,8 @@ Rules:
 * Use functional components.
 * Use hooks correctly.
 * Keep components small and focused.
-* Extract reusable components when useful.
+* Prefer creating or extending reusable components for new feature UI that can
+  reasonably be reused.
 * Avoid duplicated JSX.
 * Avoid unnecessary state.
 * Avoid unnecessary `useEffect`.
@@ -931,6 +932,15 @@ Common reusable components:
 
 Reusable components should be flexible, but not overcomplicated.
 
+When building a new feature, prefer creating or extending reusable components
+for UI patterns that may be reused elsewhere. If the feature introduces
+repeated UI within the same page, flow, or workflow, extract it into
+components before considering the feature complete.
+
+Do not leave new feature UI as large page-local blocks when it can be cleanly
+componentized into reusable pieces. Favor a shared-first approach that makes
+future feature work easier to extend and maintain.
+
 Example:
 
 ```jsx
@@ -952,7 +962,9 @@ export default function Button({
 }
 ```
 
-Do not create reusable components for one-off UI unless it improves readability.
+Do not create reusable components for truly isolated one-off UI unless it
+improves readability. This exception should not be used for new feature
+scaffolding or repeated form, list, detail, or action patterns.
 
 ---
 
@@ -1604,6 +1616,7 @@ Frontend:
 * Inertia page
 * Layout
 * Components
+* Reusable/shared components for new feature patterns
 * Form
 * Table or list
 * Status badges
@@ -1724,6 +1737,7 @@ Before marking a task complete, verify:
 * Sensitive data is not exposed.
 * Inertia props are clean and minimal.
 * React components are readable.
+* New feature UI is componentized when patterns are reusable or repeated.
 * Forms show validation errors.
 * Buttons have loading and disabled states.
 * UI matches the existing design.

@@ -1,18 +1,44 @@
+import { alpha } from '@mui/material/styles';
+import { Box, Card, CardContent, Typography } from '@mui/material';
+
 export default function StatCard({ label, value, tone = 'default' }) {
     const accents = {
-        default: 'border-slate-800 text-slate-50',
-        alert: 'border-amber-500/30 text-slate-50',
-        danger: 'border-rose-500/30 text-slate-50',
+        default: { stripe: 'primary.main', tint: 'transparent' },
+        alert: { stripe: 'warning.main', tint: 'warning.main' },
+        danger: { stripe: 'error.main', tint: 'error.main' },
     };
+    const accent = accents[tone] ?? accents.default;
 
     return (
-        <article
-            className={`overflow-hidden rounded-2xl border bg-slate-900/75 p-5 shadow-sm ${accents[tone] ?? accents.default}`}
+        <Card
+            variant="outlined"
+            sx={{
+                position: 'relative',
+                overflow: 'hidden',
+                borderRadius: 2.5,
+                bgcolor: 'background.paper',
+            }}
         >
-            <p className="text-sm font-medium text-slate-400">
-                {label}
-            </p>
-            <p className="mt-4 text-3xl font-semibold tracking-tight">{value}</p>
-        </article>
+            <Box
+                sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                        accent.tint === 'transparent'
+                            ? 'transparent'
+                            : (theme) => `linear-gradient(135deg, ${alpha(theme.palette[tone === 'alert' ? 'warning' : 'error'].main, theme.palette.mode === 'dark' ? 0.12 : 0.08)}, transparent 56%)`,
+                    pointerEvents: 'none',
+                }}
+            />
+            <Box sx={{ position: 'absolute', insetInlineStart: 0, top: 0, bottom: 0, width: 4, bgcolor: accent.stripe }} />
+            <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
+                <Typography variant="body2" color="text.secondary">
+                    {label}
+                </Typography>
+                <Typography variant="h2" sx={{ mt: 2 }}>
+                    {value}
+                </Typography>
+            </CardContent>
+        </Card>
     );
 }

@@ -1,5 +1,15 @@
 import ApplicationLogo from '@/Components/ApplicationLogo';
+import ThemeToggle from '@/Components/ThemeToggle';
 import { Link } from '@inertiajs/react';
+import {
+    Box,
+    Card,
+    CardContent,
+    Divider,
+    Paper,
+    Stack,
+    Typography,
+} from '@mui/material';
 
 const defaultBenefits = [
     'Track stock levels in real time',
@@ -17,77 +27,115 @@ export default function GuestLayout({
     showBenefits = true,
 }) {
     return (
-        <div className="min-h-screen bg-slate-950 px-4 py-6 sm:px-6 lg:px-8">
-            <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-6xl overflow-hidden rounded-[28px] border border-slate-800 bg-slate-900/70 shadow-[0_32px_80px_rgba(2,6,23,0.45)] backdrop-blur lg:grid-cols-[1.1fr_0.9fr]">
-                <section className="relative flex flex-col justify-between overflow-hidden border-b border-slate-800 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_35%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-8 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
-                    <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(148,163,184,0.08)_0%,transparent_38%,transparent_62%,rgba(148,163,184,0.04)_100%)]" />
-                    <div className="relative">
-                        <Link href="/" className="inline-flex items-center gap-4">
-                            <ApplicationLogo className="h-12 w-12" />
-                            <div>
-                                <p className="text-xs font-medium tracking-[0.16em] text-slate-400">
-                                    INVENTORY MANAGEMENT SYSTEM
-                                </p>
-                                <p className="mt-1 text-base font-semibold text-slate-50">
-                                    Operations workspace
-                                </p>
-                            </div>
-                        </Link>
+        <Box sx={{ minHeight: '100vh', px: { xs: 2, sm: 3, lg: 4 }, py: 3 }}>
+            <Box sx={{ mx: 'auto', mb: 2, display: 'flex', maxWidth: 1200, justifyContent: 'flex-end' }}>
+                <ThemeToggle />
+            </Box>
 
-                        <div className="mt-12 max-w-xl">
-                            <h1 className="text-3xl font-semibold leading-tight text-slate-50 sm:text-4xl">
-                                {title}
-                            </h1>
-                            <p className="mt-4 text-base leading-7 text-slate-300">
-                                {subtitle}
-                            </p>
-                        </div>
-                    </div>
+            <Paper sx={{ mx: 'auto', maxWidth: 1200, overflow: 'hidden', borderRadius: 2 }}>
+                <Box
+                    sx={{
+                        display: 'grid',
+                        minHeight: { lg: 'calc(100vh - 88px)' },
+                        gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.25fr) minmax(380px, 0.9fr)' },
+                    }}
+                >
+                    <Box>
+                        <Box
+                            sx={{
+                                height: '100%',
+                                p: { xs: 4, sm: 5, lg: 6 },
+                                backgroundImage: (theme) =>
+                                    theme.palette.mode === 'dark'
+                                        ? 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0))'
+                                        : 'linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0))',
+                            }}
+                        >
+                            <Stack spacing={6} sx={{ height: '100%', justifyContent: 'space-between' }}>
+                                <Box>
+                                    <Link href="/" className="inline-flex items-center gap-4">
+                                        <ApplicationLogo className="h-12 w-12" />
+                                        <Box>
+                                            <Typography variant="body2" sx={{ color: 'primary.main', textTransform: 'uppercase', letterSpacing: '0.14em', mb: 1 }}>
+                                                Inventory Management System
+                                            </Typography>
+                                            <Typography variant="h3" sx={{ fontFamily: 'inherit' }}>
+                                                Operations workspace
+                                            </Typography>
+                                            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+                                                Operations workspace
+                                            </Typography>
+                                        </Box>
+                                    </Link>
 
-                    {showBenefits ? (
-                        <div className="relative mt-10 grid gap-3 sm:grid-cols-3 lg:mt-16 lg:grid-cols-1">
-                            {defaultBenefits.map((benefit) => (
-                                <div
-                                    key={benefit}
-                                    className="rounded-2xl border border-slate-700/80 bg-slate-900/70 px-4 py-4 text-sm text-slate-200 shadow-sm"
-                                >
-                                    <div className="mb-3 h-2 w-12 rounded-full bg-blue-500/80" />
-                                    {benefit}
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="relative mt-10 text-sm leading-6 text-slate-400 lg:mt-16">
-                            Secure access for your inventory workspace.
-                        </div>
-                    )}
-                </section>
+                                    <Box sx={{ mt: { xs: 6, lg: 10 }, maxWidth: 620 }}>
+                                        <Typography variant="body2" sx={{ color: 'primary.main', textTransform: 'uppercase', letterSpacing: '0.12em', fontSize: '0.72rem', mb: 1.5 }}>
+                                            Real-time inventory operations
+                                        </Typography>
+                                        <Typography variant="h1">{title}</Typography>
+                                        <Typography variant="body1" color="text.secondary" sx={{ mt: 2.5, maxWidth: 560 }}>
+                                            {subtitle}
+                                        </Typography>
+                                    </Box>
+                                </Box>
 
-                <section className="flex items-center justify-center p-5 sm:p-8 lg:p-12">
-                    <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-950/80 p-6 shadow-sm sm:p-8">
-                        {cardTitle ? (
-                            <header className="mb-8">
-                                <h2 className="text-2xl font-semibold text-slate-50">
-                                    {cardTitle}
-                                </h2>
-                                {cardSubtitle ? (
-                                    <p className="mt-2 text-sm leading-6 text-slate-400">
-                                        {cardSubtitle}
-                                    </p>
-                                ) : null}
-                            </header>
-                        ) : null}
+                                {showBenefits ? (
+                                    <Box
+                                        sx={{
+                                            display: 'grid',
+                                            gap: 2,
+                                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))', lg: '1fr' },
+                                        }}
+                                    >
+                                        {defaultBenefits.map((benefit) => (
+                                            <Card key={benefit} variant="outlined" sx={{ borderRadius: 2 }}>
+                                                <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
+                                                    <Box sx={{ mb: 1.5, height: 2, width: 56, bgcolor: 'primary.main' }} />
+                                                    <Typography variant="body2">{benefit}</Typography>
+                                                </CardContent>
+                                            </Card>
+                                        ))}
+                                    </Box>
+                                ) : (
+                                    <Typography variant="body2" color="text.secondary">
+                                        Secure access for your inventory workspace.
+                                    </Typography>
+                                )}
+                            </Stack>
+                        </Box>
+                    </Box>
 
-                        {children}
+                    <Box>
+                        <Box sx={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', p: { xs: 3, sm: 5, lg: 6 } }}>
+                            <Paper variant="outlined" sx={{ width: '100%', maxWidth: 460, borderRadius: 2 }}>
+                                <Box sx={{ p: { xs: 3, sm: 4 } }}>
+                                    {cardTitle ? (
+                                        <Box sx={{ mb: 4 }}>
+                                            <Typography variant="h2">{cardTitle}</Typography>
+                                            {cardSubtitle ? (
+                                                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                                                    {cardSubtitle}
+                                                </Typography>
+                                            ) : null}
+                                        </Box>
+                                    ) : null}
 
-                        {footer ? (
-                            <div className="mt-6 border-t border-slate-800 pt-5 text-sm text-slate-400">
-                                {footer}
-                            </div>
-                        ) : null}
-                    </div>
-                </section>
-            </div>
-        </div>
+                                    {children}
+
+                                    {footer ? (
+                                        <>
+                                            <Divider sx={{ my: 3 }} />
+                                            <Typography variant="body2" color="text.secondary">
+                                                {footer}
+                                            </Typography>
+                                        </>
+                                    ) : null}
+                                </Box>
+                            </Paper>
+                        </Box>
+                    </Box>
+                </Box>
+            </Paper>
+        </Box>
     );
 }

@@ -1,6 +1,7 @@
 import DataTable from '@/Components/App/DataTable';
 import PageHeader from '@/Components/App/PageHeader';
 import AppLayout from '@/Layouts/AppLayout';
+import { Grid, Paper, Stack, Typography } from '@mui/material';
 
 export default function ResourceShowPage({
     title,
@@ -12,29 +13,35 @@ export default function ResourceShowPage({
 }) {
     return (
         <AppLayout>
-            <div className="space-y-6">
+            <Stack spacing={3}>
                 <PageHeader title={title} description={description} />
 
-                <section className="grid gap-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-6 shadow-sm md:grid-cols-2">
+                <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3 } }}>
+                    <Grid container spacing={2}>
                     {fields.map((field) => (
-                        <div key={field.label}>
-                            <p className="text-sm font-medium text-slate-400">
+                        <Grid key={field.label} size={{ xs: 12, md: 6, xl: 4 }}>
+                            <Paper variant="outlined" sx={{ p: 2, height: '100%', bgcolor: 'action.hover' }}>
+                                <Typography variant="body2" color="text.secondary">
                                 {field.label}
-                            </p>
-                            <div className="mt-2 text-sm text-slate-100">{field.value}</div>
-                        </div>
+                                </Typography>
+                                <Typography variant="body2" sx={{ mt: 1.25 }}>
+                                    {field.value}
+                                </Typography>
+                            </Paper>
+                        </Grid>
                     ))}
-                </section>
+                    </Grid>
+                </Paper>
 
                 {relatedColumns ? (
-                    <section className="space-y-4">
-                        <h2 className="text-xl font-semibold text-slate-50">
+                    <Stack spacing={2}>
+                        <Typography variant="h3">
                             {relatedTitle}
-                        </h2>
+                        </Typography>
                         <DataTable columns={relatedColumns} rows={relatedRows} />
-                    </section>
+                    </Stack>
                 ) : null}
-            </div>
+            </Stack>
         </AppLayout>
     );
 }

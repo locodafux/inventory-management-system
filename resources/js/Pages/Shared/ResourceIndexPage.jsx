@@ -1,7 +1,11 @@
 import DataTable from '@/Components/App/DataTable';
 import PageHeader from '@/Components/App/PageHeader';
+import SelectInput from '@/Components/SelectInput';
+import TextInput from '@/Components/TextInput';
 import AppLayout from '@/Layouts/AppLayout';
 import { router } from '@inertiajs/react';
+import { alpha } from '@mui/material/styles';
+import { Grid, Paper, Stack, Typography } from '@mui/material';
 
 export default function ResourceIndexPage({
     title,
@@ -25,7 +29,7 @@ export default function ResourceIndexPage({
 
     return (
         <AppLayout>
-            <div className="space-y-6">
+            <Stack spacing={3}>
                 <PageHeader
                     title={title}
                     description={description}
@@ -34,36 +38,50 @@ export default function ResourceIndexPage({
                 />
 
                 {filterFields.length ? (
-                    <div className="grid gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 shadow-sm md:grid-cols-4">
-                        {filterFields.map((field) => (
-                            <label key={field.name} className="text-sm text-slate-300">
-                                <span className="mb-2 block text-sm font-medium text-slate-400">
-                                    {field.label}
-                                </span>
-                                {field.type === 'select' ? (
-                                    <select
-                                        value={filters[field.name] ?? ''}
-                                        onChange={(event) => updateFilter(field.name, event.target.value)}
-                                        className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                                    >
-                                        <option value="">All</option>
-                                        {field.options.map((option) => (
-                                            <option key={option.value} value={option.value}>
-                                                {option.label}
-                                            </option>
-                                        ))}
-                                    </select>
-                                ) : (
-                                    <input
-                                        type={field.type ?? 'text'}
-                                        value={filters[field.name] ?? ''}
-                                        onChange={(event) => updateFilter(field.name, event.target.value)}
-                                        className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                                    />
-                                )}
-                            </label>
-                        ))}
-                    </div>
+                    <Paper
+                        variant="outlined"
+                        sx={{
+                            p: { xs: 2, sm: 2 },
+                            bgcolor: (theme) =>
+                                theme.palette.mode === 'dark'
+                                    ? alpha(theme.palette.background.paper, 0.92)
+                                    : theme.palette.background.paper,
+                            borderRadius: 2,
+                        }}
+                    >
+                        <Stack spacing={2}>
+                            <Grid container spacing={2}>
+                                {filterFields.map((field) => (
+                                    <Grid key={field.name} size={{ xs: 12, md: 6, xl: 3 }}>
+                                        <label>
+                                            <Typography variant="body2" color="text.secondary" sx={{ mb: 1, display: 'block' }}>
+                                                {field.label}
+                                            </Typography>
+                                            {field.type === 'select' ? (
+                                                <SelectInput
+                                                    value={filters[field.name] ?? ''}
+                                                    onChange={(event) => updateFilter(field.name, event.target.value)}
+                                                >
+                                                    <option value="">All</option>
+                                                    {field.options.map((option) => (
+                                                        <option key={option.value} value={option.value}>
+                                                            {option.label}
+                                                        </option>
+                                                    ))}
+                                                </SelectInput>
+                                            ) : (
+                                                <TextInput
+                                                    type={field.type ?? 'text'}
+                                                    value={filters[field.name] ?? ''}
+                                                    onChange={(event) => updateFilter(field.name, event.target.value)}
+                                                />
+                                            )}
+                                        </label>
+                                    </Grid>
+                                ))}
+                            </Grid>
+                        </Stack>
+                    </Paper>
                 ) : null}
 
                 <DataTable
@@ -72,7 +90,7 @@ export default function ResourceIndexPage({
                     emptyTitle={emptyTitle}
                     emptyDescription={emptyDescription}
                 />
-            </div>
+            </Stack>
         </AppLayout>
     );
 }

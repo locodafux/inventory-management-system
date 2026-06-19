@@ -1,13 +1,36 @@
+import { Box, Paper, Stack, Typography } from '@mui/material';
+
 export default function EmptyState({ title, description }) {
     return (
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/70 px-6 py-14 text-center shadow-sm">
-            <p className="text-sm font-medium text-slate-400">
-                No records yet
-            </p>
-            <h3 className="mt-2 text-xl font-semibold text-slate-50">{title}</h3>
-            <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-400">
-                {description}
-            </p>
-        </div>
+        <Paper
+            variant="outlined"
+            sx={{
+                borderStyle: 'dashed',
+                px: 3,
+                py: 8,
+                bgcolor: 'background.paper',
+                position: 'relative',
+                overflow: 'hidden',
+            }}
+        >
+            <Box
+                sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                        'linear-gradient(135deg, rgba(37,99,235,0.04), transparent 45%)',
+                    pointerEvents: 'none',
+                }}
+            />
+            <Stack spacing={1} alignItems="center" textAlign="center">
+                <Typography variant="body2" color="text.secondary">
+                    No data yet
+                </Typography>
+                <Typography variant="h3">{title}</Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 680 }}>
+                    {description}
+                </Typography>
+            </Stack>
+        </Paper>
     );
 }

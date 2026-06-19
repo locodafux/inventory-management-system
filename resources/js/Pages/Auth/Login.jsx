@@ -5,6 +5,7 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { Alert, FormControlLabel, Stack, Typography, Link as MuiLink } from '@mui/material';
 
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -23,21 +24,21 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <GuestLayout
-            title="Inventory visibility for every warehouse."
-            subtitle="Sign in to manage products, stock, suppliers, and warehouse operations."
-            cardTitle="Sign in"
-            cardSubtitle="Use your work account to access the inventory dashboard."
+            title="Sign in to Inventory Management System"
+            subtitle="Manage products, stock, suppliers, customers, and warehouse operations from one workspace."
+            cardTitle="Welcome back"
+            cardSubtitle="Use your work account to continue."
             footer={null}
         >
             <Head title="Log in" />
 
             {status && (
-                <div className="mb-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-100">
+                <Alert severity="success" sx={{ mb: 3 }}>
                     {status}
-                </div>
+                </Alert>
             )}
 
-            <form onSubmit={submit} className="space-y-5">
+            <Stack component="form" onSubmit={submit} spacing={3}>
                 <div>
                     <InputLabel htmlFor="email" value="Email" />
 
@@ -73,8 +74,13 @@ export default function Login({ status, canResetPassword }) {
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
-                <div className="flex items-center justify-between gap-4">
-                    <label className="flex items-center">
+                <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    spacing={1.5}
+                    sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' } }}
+                >
+                    <FormControlLabel
+                        control={
                         <Checkbox
                             name="remember"
                             checked={data.remember}
@@ -82,29 +88,25 @@ export default function Login({ status, canResetPassword }) {
                                 setData('remember', e.target.checked)
                             }
                         />
-                        <span className="ms-2 text-sm text-slate-400">
-                            Remember me
-                        </span>
-                    </label>
+                        }
+                        label="Remember me"
+                    />
 
                     {canResetPassword && (
-                        <Link
-                            href={route('password.request')}
-                            className="text-sm font-medium text-slate-400 transition hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:ring-offset-2 focus:ring-offset-slate-950"
-                        >
+                        <MuiLink component={Link} href={route('password.request')} underline="hover">
                             Forgot password?
-                        </Link>
+                        </MuiLink>
                     )}
-                </div>
+                </Stack>
 
-                <PrimaryButton className="mt-2 w-full" disabled={processing}>
+                <PrimaryButton fullWidth disabled={processing}>
                     {processing ? 'Signing In...' : 'Sign In'}
                 </PrimaryButton>
 
-                <p className="text-sm text-slate-500">
+                <Typography variant="body2" color="text.secondary">
                     Registration is managed by your administrator.
-                </p>
-            </form>
+                </Typography>
+            </Stack>
         </GuestLayout>
     );
 }

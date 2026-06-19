@@ -2,9 +2,9 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
-import { Transition } from '@headlessui/react';
 import { useForm } from '@inertiajs/react';
 import { useRef } from 'react';
+import { Stack, Typography } from '@mui/material';
 
 export default function UpdatePasswordForm({ className = '' }) {
     const passwordInput = useRef();
@@ -45,19 +45,19 @@ export default function UpdatePasswordForm({ className = '' }) {
     };
 
     return (
-        <section className={className}>
+        <Stack spacing={3} className={className}>
             <header>
-                <h2 className="text-lg font-medium text-gray-900">
+                <Typography variant="h3">
                     Update Password
-                </h2>
+                </Typography>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                     Ensure your account is using a long, random password to stay
                     secure.
-                </p>
+                </Typography>
             </header>
 
-            <form onSubmit={updatePassword} className="mt-6 space-y-6">
+            <Stack component="form" onSubmit={updatePassword} spacing={3}>
                 <div>
                     <InputLabel
                         htmlFor="current_password"
@@ -121,22 +121,16 @@ export default function UpdatePasswordForm({ className = '' }) {
                     />
                 </div>
 
-                <div className="flex items-center gap-4">
+                <Stack direction="row" spacing={2} alignItems="center">
                     <PrimaryButton disabled={processing}>Save</PrimaryButton>
 
-                    <Transition
-                        show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
-                    >
-                        <p className="text-sm text-gray-600">
+                    {recentlySuccessful ? (
+                        <Typography variant="body2" color="text.secondary">
                             Saved.
-                        </p>
-                    </Transition>
-                </div>
-            </form>
-        </section>
+                        </Typography>
+                    ) : null}
+                </Stack>
+            </Stack>
+        </Stack>
     );
 }

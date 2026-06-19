@@ -6,6 +6,7 @@ import SecondaryButton from '@/Components/SecondaryButton';
 import TextInput from '@/Components/TextInput';
 import { useForm } from '@inertiajs/react';
 import { useRef, useState } from 'react';
+import { DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 
 export default function DeleteUserForm({ className = '' }) {
     const [confirmingUserDeletion, setConfirmingUserDeletion] = useState(false);
@@ -46,18 +47,18 @@ export default function DeleteUserForm({ className = '' }) {
     };
 
     return (
-        <section className={`space-y-6 ${className}`}>
+        <Stack spacing={3} className={className}>
             <header>
-                <h2 className="text-lg font-medium text-gray-900">
+                <Typography variant="h3">
                     Delete Account
-                </h2>
+                </Typography>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                     Once your account is deleted, all of its resources and data
                     will be permanently deleted. Before deleting your account,
                     please download any data or information that you wish to
                     retain.
-                </p>
+                </Typography>
             </header>
 
             <DangerButton onClick={confirmUserDeletion}>
@@ -65,19 +66,22 @@ export default function DeleteUserForm({ className = '' }) {
             </DangerButton>
 
             <Modal show={confirmingUserDeletion} onClose={closeModal}>
-                <form onSubmit={deleteUser} className="p-6">
-                    <h2 className="text-lg font-medium text-gray-900">
+                <form onSubmit={deleteUser}>
+                    <DialogTitle>
+                        <Typography variant="h3">
                         Are you sure you want to delete your account?
-                    </h2>
+                        </Typography>
+                    </DialogTitle>
 
-                    <p className="mt-1 text-sm text-gray-600">
+                    <DialogContent>
+                        <Typography variant="body2" color="text.secondary">
                         Once your account is deleted, all of its resources and
                         data will be permanently deleted. Please enter your
                         password to confirm you would like to permanently delete
                         your account.
-                    </p>
+                        </Typography>
 
-                    <div className="mt-6">
+                        <div style={{ marginTop: 24 }}>
                         <InputLabel
                             htmlFor="password"
                             value="Password"
@@ -102,19 +106,20 @@ export default function DeleteUserForm({ className = '' }) {
                             message={errors.password}
                             className="mt-2"
                         />
-                    </div>
+                        </div>
+                    </DialogContent>
 
-                    <div className="mt-6 flex justify-end">
+                    <DialogActions sx={{ px: 3, pb: 3 }}>
                         <SecondaryButton onClick={closeModal}>
                             Cancel
                         </SecondaryButton>
 
-                        <DangerButton className="ms-3" disabled={processing}>
+                        <DangerButton disabled={processing}>
                             Delete Account
                         </DangerButton>
-                    </div>
+                    </DialogActions>
                 </form>
             </Modal>
-        </section>
+        </Stack>
     );
 }

@@ -2,8 +2,8 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
-import { Transition } from '@headlessui/react';
 import { Link, useForm, usePage } from '@inertiajs/react';
+import { Alert, Link as MuiLink, Stack, Typography } from '@mui/material';
 
 export default function UpdateProfileInformation({
     mustVerifyEmail,
@@ -25,18 +25,18 @@ export default function UpdateProfileInformation({
     };
 
     return (
-        <section className={className}>
+        <Stack spacing={3} className={className}>
             <header>
-                <h2 className="text-lg font-medium text-gray-900">
+                <Typography variant="h3">
                     Profile Information
-                </h2>
+                </Typography>
 
-                <p className="mt-1 text-sm text-gray-600">
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
                     Update your account's profile information and email address.
-                </p>
+                </Typography>
             </header>
 
-            <form onSubmit={submit} className="mt-6 space-y-6">
+            <Stack component="form" onSubmit={submit} spacing={3}>
                 <div>
                     <InputLabel htmlFor="name" value="Name" />
 
@@ -70,44 +70,40 @@ export default function UpdateProfileInformation({
                 </div>
 
                 {mustVerifyEmail && user.email_verified_at === null && (
-                    <div>
-                        <p className="mt-2 text-sm text-gray-800">
+                    <Stack spacing={1.5}>
+                        <Typography variant="body2">
                             Your email address is unverified.
-                            <Link
+                            <MuiLink
+                                component={Link}
                                 href={route('verification.send')}
                                 method="post"
                                 as="button"
-                                className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                                underline="hover"
+                                sx={{ ml: 0.75 }}
                             >
                                 Click here to re-send the verification email.
-                            </Link>
-                        </p>
+                            </MuiLink>
+                        </Typography>
 
                         {status === 'verification-link-sent' && (
-                            <div className="mt-2 text-sm font-medium text-green-600">
+                            <Alert severity="success">
                                 A new verification link has been sent to your
                                 email address.
-                            </div>
+                            </Alert>
                         )}
-                    </div>
+                    </Stack>
                 )}
 
-                <div className="flex items-center gap-4">
+                <Stack direction="row" spacing={2} alignItems="center">
                     <PrimaryButton disabled={processing}>Save</PrimaryButton>
 
-                    <Transition
-                        show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
-                    >
-                        <p className="text-sm text-gray-600">
+                    {recentlySuccessful ? (
+                        <Typography variant="body2" color="text.secondary">
                             Saved.
-                        </p>
-                    </Transition>
-                </div>
-            </form>
-        </section>
+                        </Typography>
+                    ) : null}
+                </Stack>
+            </Stack>
+        </Stack>
     );
 }

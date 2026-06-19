@@ -351,8 +351,9 @@ class InventoryPhaseOneTest extends TestCase
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Inventory/Index')
                 ->has('inventory.data', 1)
-            )
-            ->assertSee('low stock');
+                ->where('inventory.data.0.quantity_on_hand', '5.00')
+                ->where('inventory.data.0.product.reorder_point', 5)
+            );
     }
 
     public function test_product_creation_and_adjustment_posting_are_audited(): void

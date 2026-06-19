@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { Box, Button, Stack, Typography } from '@mui/material';
 
 export default function PageHeader({
     title,
@@ -7,26 +8,32 @@ export default function PageHeader({
     actionLabel,
 }) {
     return (
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-            <div>
-                <h1 className="text-3xl font-semibold text-slate-50">
+        <Stack
+            direction={{ xs: 'column', lg: 'row' }}
+            spacing={4}
+            sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', lg: 'flex-start' } }}
+        >
+            <Box sx={{ maxWidth: 760 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+                    Operations workspace
+                </Typography>
+                <Typography variant="h1">
                     {title}
-                </h1>
+                </Typography>
                 {description ? (
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1, maxWidth: 680 }}>
                         {description}
-                    </p>
+                    </Typography>
                 ) : null}
-            </div>
+            </Box>
 
             {actionHref && actionLabel ? (
-                <Link
-                    href={actionHref}
-                    className="inline-flex items-center justify-center rounded-lg border border-blue-500 bg-blue-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-400"
-                >
-                    {actionLabel}
-                </Link>
+                <Box sx={{ pt: { lg: 0.5 } }}>
+                    <Button component={Link} href={actionHref} sx={{ minWidth: 160 }}>
+                        {actionLabel}
+                    </Button>
+                </Box>
             ) : null}
-        </div>
+        </Stack>
     );
 }

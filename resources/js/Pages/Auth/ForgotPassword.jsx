@@ -3,6 +3,7 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, useForm } from '@inertiajs/react';
+import { Alert, Stack, Typography } from '@mui/material';
 
 export default function ForgotPassword({ status }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -25,19 +26,19 @@ export default function ForgotPassword({ status }) {
         >
             <Head title="Forgot Password" />
 
-            <div className="mb-4 text-sm leading-6 text-slate-400">
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                 Forgot your password? No problem. Just let us know your email
                 address and we will email you a password reset link that will
                 allow you to choose a new one.
-            </div>
+            </Typography>
 
             {status && (
-                <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-100">
+                <Alert severity="success" sx={{ mb: 3 }}>
                     {status}
-                </div>
+                </Alert>
             )}
 
-            <form onSubmit={submit} className="space-y-5">
+            <Stack component="form" onSubmit={submit} spacing={3}>
                 <TextInput
                     id="email"
                     type="email"
@@ -51,12 +52,12 @@ export default function ForgotPassword({ status }) {
 
                 <InputError message={errors.email} className="mt-2" />
 
-                <div className="flex items-center justify-end">
-                    <PrimaryButton className="w-full sm:w-auto" disabled={processing}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <PrimaryButton disabled={processing}>
                         Email Password Reset Link
                     </PrimaryButton>
                 </div>
-            </form>
+            </Stack>
         </GuestLayout>
     );
 }

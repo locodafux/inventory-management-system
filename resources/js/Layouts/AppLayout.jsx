@@ -1,106 +1,226 @@
 import { Link, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 import { can } from '@/lib/permissions';
+import ThemeToggle from '@/Components/ThemeToggle';
+import {
+    AppBar,
+    Avatar,
+    Box,
+    Button,
+    Divider,
+    Drawer,
+    List,
+    ListItemButton,
+    ListItemText,
+    Paper,
+    Stack,
+    Toolbar,
+    Typography,
+} from '@mui/material';
+import { alpha } from '@mui/material/styles';
+import MenuIcon from '@mui/icons-material/Menu';
+import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import WarehouseOutlinedIcon from '@mui/icons-material/WarehouseOutlined';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
+import SwapHorizOutlinedIcon from '@mui/icons-material/SwapHorizOutlined';
+import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import StraightenOutlinedIcon from '@mui/icons-material/StraightenOutlined';
+import BrandingWatermarkOutlinedIcon from '@mui/icons-material/BrandingWatermarkOutlined';
+import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
+import IconButton from '@mui/material/IconButton';
+import Alert from '@mui/material/Alert';
 
 const navigation = [
-    { label: 'Dashboard', href: 'dashboard', permission: 'view_dashboard' },
-    { label: 'Products', href: 'products.index', permission: 'view_products' },
-    { label: 'Inventory', href: 'inventory.index', permission: 'view_inventory' },
-    { label: 'Adjustments', href: 'stock-adjustments.index', permission: 'adjust_inventory' },
-    { label: 'Movements', href: 'inventory-movements.index', permission: 'view_inventory_movements' },
-    { label: 'Warehouses', href: 'warehouses.index', permission: 'view_warehouses' },
-    { label: 'Suppliers', href: 'suppliers.index', permission: 'view_suppliers' },
-    { label: 'Customers', href: 'customers.index', permission: 'view_customers' },
-    { label: 'Categories', href: 'categories.index', permission: 'view_categories' },
-    { label: 'Brands', href: 'brands.index', permission: 'view_brands' },
-    { label: 'Units', href: 'units.index', permission: 'view_units' },
-    { label: 'Users', href: 'users.index', permission: 'view_users' },
-    { label: 'Audit Logs', href: 'audit-logs.index', permission: 'view_audit_logs' },
-    { label: 'Settings', href: 'settings.edit', permission: 'manage_settings' },
+    { label: 'Dashboard', href: 'dashboard', permission: 'view_dashboard', icon: <DashboardOutlinedIcon fontSize="small" /> },
+    { label: 'Products', href: 'products.index', permission: 'view_products', icon: <Inventory2OutlinedIcon fontSize="small" /> },
+    { label: 'Inventory', href: 'inventory.index', permission: 'view_inventory', icon: <WarehouseOutlinedIcon fontSize="small" /> },
+    { label: 'Adjustments', href: 'stock-adjustments.index', permission: 'adjust_inventory', icon: <TuneOutlinedIcon fontSize="small" /> },
+    { label: 'Movements', href: 'inventory-movements.index', permission: 'view_inventory_movements', icon: <SwapHorizOutlinedIcon fontSize="small" /> },
+    { label: 'Warehouses', href: 'warehouses.index', permission: 'view_warehouses', icon: <WarehouseOutlinedIcon fontSize="small" /> },
+    { label: 'Suppliers', href: 'suppliers.index', permission: 'view_suppliers', icon: <LocalShippingOutlinedIcon fontSize="small" /> },
+    { label: 'Customers', href: 'customers.index', permission: 'view_customers', icon: <GroupsOutlinedIcon fontSize="small" /> },
+    { label: 'Categories', href: 'categories.index', permission: 'view_categories', icon: <CategoryOutlinedIcon fontSize="small" /> },
+    { label: 'Brands', href: 'brands.index', permission: 'view_brands', icon: <BrandingWatermarkOutlinedIcon fontSize="small" /> },
+    { label: 'Units', href: 'units.index', permission: 'view_units', icon: <StraightenOutlinedIcon fontSize="small" /> },
+    { label: 'Users', href: 'users.index', permission: 'view_users', icon: <PersonOutlineOutlinedIcon fontSize="small" /> },
+    { label: 'Audit Logs', href: 'audit-logs.index', permission: 'view_audit_logs', icon: <ReceiptLongOutlinedIcon fontSize="small" /> },
+    { label: 'Settings', href: 'settings.edit', permission: 'manage_settings', icon: <SettingsOutlinedIcon fontSize="small" /> },
 ];
 
 export default function AppLayout({ children }) {
     const { auth, flash } = usePage().props;
+    const [menuOpen, setMenuOpen] = useState(false);
     const permissions = auth.permissions ?? [];
     const currentRole = (auth.user?.roles ?? []).map((role) => role.name).join(', ');
+    const visibleNavigation = navigation.filter((item) => can(permissions, item.permission));
+    const drawerWidth = 276;
+
+    const sidebar = (
+        <Box sx={{ display: 'flex', height: '100%', flexDirection: 'column', p: 2.5 }}>
+            <Stack direction="row" spacing={1.5} alignItems="center" sx={{ px: 0.5, py: 0.5 }}>
+                <Avatar sx={{ width: 36, height: 36, bgcolor: 'primary.main', fontSize: '0.95rem', fontWeight: 700 }}>
+                    I
+                </Avatar>
+                <Box sx={{ minWidth: 0 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', lineHeight: 1.2 }}>
+                        Inventory System
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                        Operations workspace
+                    </Typography>
+                </Box>
+            </Stack>
+
+            <Typography
+                variant="caption"
+                sx={{
+                    mt: 3,
+                    mb: 1.25,
+                    px: 0.5,
+                    color: 'text.secondary',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                }}
+            >
+                Navigation
+            </Typography>
+
+            <Divider sx={{ mb: 1.5 }} />
+
+            <List disablePadding>
+                {visibleNavigation.map((item) => (
+                    <ListItemButton
+                        key={item.href}
+                        component={Link}
+                        href={route(item.href)}
+                        selected={route().current(item.href)}
+                        onClick={() => setMenuOpen(false)}
+                        sx={{
+                            mb: 0.25,
+                            borderRadius: 1.5,
+                            px: 1.25,
+                            '&.Mui-selected': {
+                                bgcolor: 'action.selected',
+                                color: 'primary.main',
+                            },
+                            '&.Mui-selected:hover': {
+                                bgcolor: (theme) => alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.24 : 0.12),
+                            },
+                        }}
+                    >
+                        <Box sx={{ mr: 1.5, color: route().current(item.href) ? 'primary.main' : 'text.secondary', display: 'inline-flex' }}>
+                            {item.icon}
+                        </Box>
+                        <ListItemText
+                            primary={item.label}
+                            primaryTypographyProps={{ fontSize: 14, fontWeight: route().current(item.href) ? 600 : 500 }}
+                        />
+                    </ListItemButton>
+                ))}
+            </List>
+
+            <Paper
+                variant="outlined"
+                sx={{
+                    mt: 'auto',
+                    p: 1.75,
+                    borderRadius: 2,
+                    bgcolor: 'background.paper',
+                }}
+            >
+                <Typography variant="body2" fontWeight={600}>
+                    {auth.user?.name}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                    {currentRole || 'Workspace access'}
+                </Typography>
+            </Paper>
+        </Box>
+    );
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100">
-            <div className="grid min-h-screen lg:grid-cols-[240px_minmax(0,1fr)]">
-                <aside className="border-r border-slate-800 bg-slate-950/95 px-5 py-6">
-                    <Link href={route('dashboard')} className="block">
-                        <p className="text-xs font-medium tracking-[0.18em] text-slate-400">
-                            INVENTORY MANAGEMENT
-                        </p>
-                        <h1 className="mt-2 text-xl font-semibold text-slate-50">
-                            Operations Hub
-                        </h1>
-                    </Link>
+        <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
+            <Drawer
+                variant="temporary"
+                open={menuOpen}
+                onClose={() => setMenuOpen(false)}
+                ModalProps={{ keepMounted: true }}
+                sx={{ display: { xs: 'block', lg: 'none' }, '& .MuiDrawer-paper': { width: drawerWidth } }}
+            >
+                {sidebar}
+            </Drawer>
 
-                    <div className="mt-8">
-                        <p className="mb-3 px-3 text-xs font-medium text-slate-500">
-                            Workspace
-                        </p>
-                        <div className="space-y-1.5">
-                            {navigation
-                                .filter((item) => can(permissions, item.permission))
-                                .map((item) => (
-                                    <Link
-                                        key={item.href}
-                                        href={route(item.href)}
-                                        className={`block rounded-xl border px-3.5 py-2.5 text-sm font-medium transition ${
-                                            route().current(item.href)
-                                                ? 'border-slate-700 bg-slate-800 text-slate-50 shadow-sm'
-                                                : 'border-transparent text-slate-400 hover:border-slate-800 hover:bg-slate-900/80 hover:text-slate-100'
-                                        }`}
-                                    >
-                                        {item.label}
-                                    </Link>
-                                ))}
-                        </div>
-                    </div>
-                </aside>
+            <Drawer
+                variant="permanent"
+                open
+                sx={{
+                    display: { xs: 'none', lg: 'block' },
+                    width: drawerWidth,
+                    flexShrink: 0,
+                    '& .MuiDrawer-paper': { width: drawerWidth, boxSizing: 'border-box' },
+                }}
+            >
+                {sidebar}
+            </Drawer>
 
-                <div className="flex min-h-screen flex-col">
-                    <header className="border-b border-slate-800 bg-slate-950/80 px-5 py-4 backdrop-blur lg:px-8">
-                        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                            <div>
-                                <p className="text-xs font-medium text-slate-500">
-                                    Signed in as
-                                </p>
-                                <p className="mt-1 text-sm font-medium text-slate-100">
-                                    {auth.user?.name}
-                                </p>
-                                {currentRole ? <p className="text-sm text-slate-400">{currentRole}</p> : null}
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <Link
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+                <AppBar position="sticky" color="inherit">
+                    <Toolbar sx={{ px: { xs: 2, sm: 3 }, minHeight: '56px !important' }}>
+                        <Stack
+                            direction="row"
+                            spacing={2}
+                            sx={{ width: '100%', minWidth: 0, alignItems: 'center', justifyContent: 'space-between' }}
+                        >
+                            <Stack direction="row" spacing={1.25} alignItems="center" sx={{ minWidth: 0 }}>
+                                <IconButton onClick={() => setMenuOpen(true)} sx={{ display: { lg: 'none' } }}>
+                                    <MenuIcon />
+                                </IconButton>
+                                <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary' }}>
+                                    Workspace
+                                </Typography>
+                            </Stack>
+
+                            <Stack direction="row" spacing={0.75} alignItems="center" sx={{ flexShrink: 0 }}>
+                                <ThemeToggle />
+                                <Button
+                                    component={Link}
                                     href={route('profile.edit')}
-                                    className="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
+                                    variant="text"
+                                    color="inherit"
+                                    sx={{ minWidth: 'auto', px: 1.25 }}
                                 >
                                     Profile
-                                </Link>
-                                <Link
+                                </Button>
+                                <Button
+                                    component={Link}
                                     href={route('logout')}
                                     method="post"
                                     as="button"
-                                    className="rounded-lg border border-slate-700 bg-transparent px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:border-rose-400/50 hover:bg-rose-500/10 hover:text-rose-100"
+                                    variant="text"
+                                    color="error"
+                                    sx={{ minWidth: 'auto', px: 1.25 }}
                                 >
                                     Log Out
-                                </Link>
-                            </div>
-                        </div>
-                        {flash.success ? (
-                            <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100">
-                                {flash.success}
-                            </div>
-                        ) : null}
-                    </header>
+                                </Button>
+                            </Stack>
+                        </Stack>
+                    </Toolbar>
+                    {flash.success ? (
+                        <Box sx={{ px: { xs: 2, sm: 3 }, pb: 1.5 }}>
+                            <Alert severity="success">{flash.success}</Alert>
+                        </Box>
+                    ) : null}
+                </AppBar>
 
-                    <main className="flex-1 px-5 py-6 lg:px-8 lg:py-8">
-                        <div className="mx-auto max-w-7xl">{children}</div>
-                    </main>
-                </div>
-            </div>
-        </div>
+                <Box component="main" sx={{ px: { xs: 2, sm: 3 }, py: 3.5 }}>
+                    <Box sx={{ mx: 'auto', maxWidth: 1200 }}>{children}</Box>
+                </Box>
+            </Box>
+        </Box>
     );
 }

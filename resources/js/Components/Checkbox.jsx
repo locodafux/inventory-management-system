@@ -1,12 +1,11 @@
+import MuiCheckbox from '@mui/material/Checkbox';
+
 export default function Checkbox({ className = '', ...props }) {
     return (
-        <input
+        <MuiCheckbox
             {...props}
-            type="checkbox"
-            className={
-                'rounded border-slate-600 bg-slate-950 text-blue-500 shadow-sm focus:ring-blue-500 ' +
-                className
-            }
+            className={className}
+            size="small"
         />
     );
 }

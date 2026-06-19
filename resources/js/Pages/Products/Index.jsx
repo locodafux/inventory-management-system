@@ -1,6 +1,7 @@
 import ResourceIndexPage from '@/Pages/Shared/ResourceIndexPage';
 import StatusBadge from '@/Components/App/StatusBadge';
 import { Link } from '@inertiajs/react';
+import { ui } from '@/lib/ui';
 
 export default function ProductsIndex({ products, filters, categories, brands }) {
     function stockStatus(row) {
@@ -33,14 +34,14 @@ export default function ProductsIndex({ products, filters, categories, brands })
                 { name: 'sort', label: 'Sort', type: 'select', options: [{ value: 'name', label: 'Name' }, { value: 'sku', label: 'SKU' }, { value: 'category', label: 'Category' }, { value: 'status', label: 'Status' }, { value: 'created_at', label: 'Created Date' }] },
             ]}
             columns={[
-                { key: 'name', label: 'Product', render: (row) => <Link href={route('products.show', row.id)} className="font-semibold text-cyan-300">{row.name}</Link> },
+                { key: 'name', label: 'Product', render: (row) => <Link href={route('products.show', row.id)} className={ui.tableLink}>{row.name}</Link> },
                 { key: 'sku', label: 'SKU' },
                 { key: 'category', label: 'Category', render: (row) => row.category?.name ?? '—' },
                 { key: 'brand', label: 'Brand', render: (row) => row.brand?.name ?? '—' },
                 { key: 'total_stock_quantity', label: 'Total Stock', render: (row) => row.total_stock_quantity ?? '0.00' },
                 { key: 'stock_status', label: 'Stock Signal', render: (row) => <StatusBadge status={stockStatus(row)} /> },
                 { key: 'status', label: 'Status', render: (row) => <StatusBadge status={row.status} /> },
-                { key: 'actions', label: 'Actions', render: (row) => <Link href={route('products.edit', row.id)} className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Edit</Link> },
+                { key: 'actions', label: 'Actions', render: (row) => <Link href={route('products.edit', row.id)} className={ui.actionLink}>Edit</Link> },
             ]}
             rows={products}
         />

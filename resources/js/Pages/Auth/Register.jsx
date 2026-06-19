@@ -4,6 +4,7 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { Link as MuiLink, Stack } from '@mui/material';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -23,14 +24,14 @@ export default function Register() {
 
     return (
         <GuestLayout
-            title="Create access to your inventory workspace."
-            subtitle="Set up a secure account to manage stock, vendors, and warehouse operations."
+            title="Create your account"
+            subtitle="Set up access to your inventory workspace."
             cardTitle="Create your account"
             cardSubtitle="Use your business details to get started."
         >
             <Head title="Register" />
 
-            <form onSubmit={submit} className="space-y-5">
+            <Stack component="form" onSubmit={submit} spacing={3}>
                 <div>
                     <InputLabel htmlFor="name" value="Name" />
 
@@ -111,19 +112,20 @@ export default function Register() {
                     />
                 </div>
 
-                <div className="flex items-center justify-between gap-4 pt-2">
-                    <Link
-                        href={route('login')}
-                        className="text-sm font-medium text-slate-400 transition hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:ring-offset-2 focus:ring-offset-slate-950"
-                    >
+                <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    spacing={2}
+                    sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' } }}
+                >
+                    <MuiLink component={Link} href={route('login')} underline="hover">
                         Back to login
-                    </Link>
+                    </MuiLink>
 
                     <PrimaryButton disabled={processing}>
                         {processing ? 'Creating Account...' : 'Create Account'}
                     </PrimaryButton>
-                </div>
-            </form>
+                </Stack>
+            </Stack>
         </GuestLayout>
     );
 }

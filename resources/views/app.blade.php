@@ -5,6 +5,23 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <script>
+            (function () {
+                const storageKey = 'ims-theme';
+                const root = document.documentElement;
+                const savedTheme = window.localStorage.getItem(storageKey);
+                const preferredTheme = ['light', 'dark', 'system'].includes(savedTheme)
+                    ? savedTheme
+                    : 'system';
+                const resolvedTheme = preferredTheme === 'system'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : preferredTheme;
+
+                root.dataset.theme = preferredTheme;
+                root.classList.toggle('dark', resolvedTheme === 'dark');
+                root.style.colorScheme = resolvedTheme;
+            })();
+        </script>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

@@ -1,6 +1,7 @@
 import ResourceIndexPage from '@/Pages/Shared/ResourceIndexPage';
 import StatusBadge from '@/Components/App/StatusBadge';
 import { Link } from '@inertiajs/react';
+import { ui } from '@/lib/ui';
 
 export default function StockAdjustmentsIndex({ adjustments, filters, warehouses, adjustmentTypes }) {
     return (
@@ -16,13 +17,13 @@ export default function StockAdjustmentsIndex({ adjustments, filters, warehouses
                 { name: 'type', label: 'Type', type: 'select', options: adjustmentTypes },
             ]}
             columns={[
-                { key: 'number', label: 'Adjustment', render: (row) => <Link href={route('stock-adjustments.show', row.id)} className="font-semibold text-cyan-300">{row.number}</Link> },
+                { key: 'number', label: 'Adjustment', render: (row) => <Link href={route('stock-adjustments.show', row.id)} className={ui.tableLink}>{row.number}</Link> },
                 { key: 'warehouse', label: 'Warehouse', render: (row) => row.warehouse?.name },
                 { key: 'product', label: 'Product', render: (row) => row.product?.name },
                 { key: 'type', label: 'Type', render: (row) => <StatusBadge status={row.type} /> },
                 { key: 'quantity', label: 'Qty' },
                 { key: 'status', label: 'Status', render: (row) => <StatusBadge status={row.status} /> },
-                { key: 'actions', label: 'Actions', render: (row) => row.status === 'draft' ? <Link href={route('stock-adjustments.edit', row.id)} className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Edit</Link> : <Link href={route('stock-adjustments.show', row.id)} className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">View</Link> },
+                { key: 'actions', label: 'Actions', render: (row) => row.status === 'draft' ? <Link href={route('stock-adjustments.edit', row.id)} className={ui.actionLink}>Edit</Link> : <Link href={route('stock-adjustments.show', row.id)} className={ui.actionLink}>View</Link> },
             ]}
             rows={adjustments}
         />

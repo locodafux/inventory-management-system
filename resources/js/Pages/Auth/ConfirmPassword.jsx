@@ -4,6 +4,7 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, useForm } from '@inertiajs/react';
+import { Stack, Typography } from '@mui/material';
 
 export default function ConfirmPassword() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -28,12 +29,12 @@ export default function ConfirmPassword() {
         >
             <Head title="Confirm Password" />
 
-            <div className="mb-4 text-sm leading-6 text-slate-400">
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                 This is a secure area of the application. Please confirm your
                 password before continuing.
-            </div>
+            </Typography>
 
-            <form onSubmit={submit} className="space-y-5">
+            <Stack component="form" onSubmit={submit} spacing={3}>
                 <div>
                     <InputLabel htmlFor="password" value="Password" />
 
@@ -51,12 +52,12 @@ export default function ConfirmPassword() {
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
-                <div className="flex items-center justify-end">
-                    <PrimaryButton className="w-full sm:w-auto" disabled={processing}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <PrimaryButton disabled={processing}>
                         Confirm
                     </PrimaryButton>
                 </div>
-            </form>
+            </Stack>
         </GuestLayout>
     );
 }

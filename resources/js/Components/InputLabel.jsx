@@ -1,3 +1,5 @@
+import FormLabel from '@mui/material/FormLabel';
+
 export default function InputLabel({
     value,
     className = '',
@@ -5,14 +7,18 @@ export default function InputLabel({
     ...props
 }) {
     return (
-        <label
+        <FormLabel
             {...props}
-            className={
-                `block text-sm font-medium text-slate-300 ` +
-                className
-            }
+            className={className}
+            sx={{
+                display: 'block',
+                mb: 1,
+                color: 'text.primary',
+                fontSize: '0.875rem',
+                fontWeight: 500,
+            }}
         >
             {value ? value : children}
-        </label>
+        </FormLabel>
     );
 }

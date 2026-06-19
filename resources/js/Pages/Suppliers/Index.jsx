@@ -1,6 +1,7 @@
 import ResourceIndexPage from '@/Pages/Shared/ResourceIndexPage';
 import StatusBadge from '@/Components/App/StatusBadge';
 import { Link } from '@inertiajs/react';
+import { ui } from '@/lib/ui';
 
 export default function SuppliersIndex({ suppliers, filters }) {
     return (
@@ -19,7 +20,7 @@ export default function SuppliersIndex({ suppliers, filters }) {
                     key: 'name',
                     label: 'Supplier Name',
                     render: (row) => (
-                        <Link href={route('suppliers.show', row.id)} className="font-medium text-slate-100 transition hover:text-blue-300">
+                        <Link href={route('suppliers.show', row.id)} className={ui.link}>
                             {row.name}
                         </Link>
                     ),
@@ -34,10 +35,10 @@ export default function SuppliersIndex({ suppliers, filters }) {
                     label: 'Actions',
                     render: (row) => (
                         <div className="flex items-center gap-3">
-                            <Link href={route('suppliers.show', row.id)} className="text-sm font-medium text-slate-300 transition hover:text-slate-100">
+                            <Link href={route('suppliers.show', row.id)} className="text-sm font-medium text-slate-700 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100">
                                 View
                             </Link>
-                            <Link href={route('suppliers.edit', row.id)} className="text-sm font-medium text-blue-300 transition hover:text-blue-200">
+                            <Link href={route('suppliers.edit', row.id)} className={ui.link}>
                                 Edit
                             </Link>
                         </div>

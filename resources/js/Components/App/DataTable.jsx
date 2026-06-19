@@ -1,5 +1,16 @@
 import EmptyState from '@/Components/App/EmptyState';
 import Pagination from '@/Components/App/Pagination';
+import {
+    Box,
+    Chip,
+    Paper,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+} from '@mui/material';
 
 export default function DataTable({
     columns,
@@ -20,40 +31,75 @@ export default function DataTable({
     }
 
     return (
-        <div className="space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-sm">
-                <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-slate-800 text-sm">
-                        <thead className="bg-slate-900/95">
-                            <tr>
+        <Box sx={{ display: 'grid', gap: 2 }}>
+            <Paper
+                variant="outlined"
+                sx={{
+                    overflow: 'hidden',
+                    borderRadius: 2,
+                    bgcolor: 'background.paper',
+                }}
+            >
+                <TableContainer>
+                    <Table
+                        size="small"
+                        sx={{
+                            minWidth: 720,
+                            '& tbody tr:last-child td': { borderBottom: 0 },
+                        }}
+                    >
+                        <TableHead>
+                            <TableRow sx={{ bgcolor: 'action.hover' }}>
                                 {columns.map((column) => (
-                                    <th
+                                    <TableCell
                                         key={column.key}
-                                        className="px-4 py-3.5 text-left text-xs font-medium text-slate-400"
+                                        sx={{ py: 1.75, whiteSpace: 'nowrap' }}
                                     >
                                         {column.label}
-                                    </th>
+                                    </TableCell>
                                 ))}
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-800/80">
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
                             {data.map((row) => (
-                                <tr key={row.id} className="align-top transition hover:bg-slate-800/40">
+                                <TableRow
+                                    key={row.id}
+                                    hover
+                                    sx={{
+                                        '& td': { py: 1.5, verticalAlign: 'top' },
+                                        '&:hover td': { bgcolor: (theme) => alpha(theme.palette.primary.main, theme.palette.mode === 'dark' ? 0.1 : 0.04) },
+                                    }}
+                                >
                                     {columns.map((column) => (
-                                        <td
+                                        <TableCell
                                             key={column.key}
-                                            className="px-4 py-3.5 text-slate-200"
+                                            sx={{ color: 'text.primary' }}
                                         >
                                             {column.render ? column.render(row) : row[column.key]}
-                                        </td>
+                                        </TableCell>
                                     ))}
-                                </tr>
+                                </TableRow>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+                {rows?.total ? (
+                    <Box sx={{ borderTop: 1, borderColor: 'divider', px: 2.5, py: 1.5, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+                        <Chip
+                            size="small"
+                            variant="outlined"
+                            label={`${rows.total} total records`}
+                            sx={{ bgcolor: 'background.paper' }}
+                        />
+                        <Chip
+                            size="small"
+                            label={`Page ${rows.current_page ?? 1} of ${rows.last_page ?? 1}`}
+                            sx={{ bgcolor: 'action.hover', color: 'text.secondary' }}
+                        />
+                    </Box>
+                ) : null}
+            </Paper>
             <Pagination links={links ?? rows?.links} />
-        </div>
+        </Box>
     );
 }

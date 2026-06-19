@@ -1,6 +1,7 @@
 import { Transition } from '@headlessui/react';
 import { Link } from '@inertiajs/react';
 import { createContext, useContext, useState } from 'react';
+import { cn } from '@/lib/ui';
 
 const DropDownContext = createContext();
 
@@ -38,7 +39,7 @@ const Trigger = ({ children }) => {
 const Content = ({
     align = 'right',
     width = '48',
-    contentClasses = 'py-1 bg-white',
+    contentClasses = '',
     children,
 }) => {
     const { open, setOpen } = useContext(DropDownContext);
@@ -73,10 +74,10 @@ const Content = ({
                     onClick={() => setOpen(false)}
                 >
                     <div
-                        className={
-                            `rounded-md ring-1 ring-black ring-opacity-5 ` +
-                            contentClasses
-                        }
+                        className={cn(
+                            'overflow-hidden rounded-xl border border-slate-200 bg-white/95 py-1 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/70 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95 dark:shadow-none dark:ring-slate-800',
+                            contentClasses,
+                        )}
                     >
                         {children}
                     </div>
@@ -90,10 +91,10 @@ const DropdownLink = ({ className = '', children, ...props }) => {
     return (
         <Link
             {...props}
-            className={
-                'block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 transition duration-150 ease-in-out hover:bg-gray-100 focus:bg-gray-100 focus:outline-none ' +
-                className
-            }
+            className={cn(
+                'block w-full px-4 py-2 text-start text-sm leading-5 text-slate-700 transition hover:bg-slate-100 focus:bg-slate-100 focus:outline-none dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800',
+                className,
+            )}
         >
             {children}
         </Link>

@@ -3,6 +3,7 @@ import PageHeader from '@/Components/App/PageHeader';
 import StatusBadge from '@/Components/App/StatusBadge';
 import AppLayout from '@/Layouts/AppLayout';
 import { formatDateTime } from '@/lib/format';
+import { ui } from '@/lib/ui';
 
 export default function ProductsShow({ product, movements }) {
     return (
@@ -13,7 +14,7 @@ export default function ProductsShow({ product, movements }) {
                     description="Product detail, warehouse stock positions, and recent movement activity."
                 />
 
-                <section className="grid gap-4 border border-white/10 bg-zinc-950/70 p-6 md:grid-cols-2 xl:grid-cols-4">
+                <section className={`grid gap-4 p-6 md:grid-cols-2 xl:grid-cols-4 ${ui.card}`}>
                     <Detail label="SKU" value={product.sku} />
                     <Detail label="Status" value={<StatusBadge status={product.status} />} />
                     <Detail label="Category" value={product.category?.name ?? '—'} />
@@ -26,17 +27,17 @@ export default function ProductsShow({ product, movements }) {
                     <Detail label="Created Date" value={formatDateTime(product.created_at)} />
                     <Detail label="Updated Date" value={formatDateTime(product.updated_at)} />
                     <div className="md:col-span-2 xl:col-span-4">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
+                        <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                             Description
                         </p>
-                        <p className="mt-2 text-sm text-zinc-100">
+                        <p className="mt-2 text-sm text-slate-700 dark:text-slate-100">
                             {product.description ?? '—'}
                         </p>
                     </div>
                 </section>
 
                 <section className="space-y-4">
-                    <h2 className="text-xl font-black uppercase tracking-[0.08em] text-zinc-50">
+                    <h2 className="text-xl font-semibold text-slate-950 dark:text-slate-50">
                         Stock By Warehouse
                     </h2>
                     <DataTable
@@ -53,7 +54,7 @@ export default function ProductsShow({ product, movements }) {
                 </section>
 
                 <section className="space-y-4">
-                    <h2 className="text-xl font-black uppercase tracking-[0.08em] text-zinc-50">
+                    <h2 className="text-xl font-semibold text-slate-950 dark:text-slate-50">
                         Recent Movements
                     </h2>
                     <DataTable
@@ -75,10 +76,10 @@ export default function ProductsShow({ product, movements }) {
 function Detail({ label, value }) {
     return (
         <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
+            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 {label}
             </p>
-            <div className="mt-2 text-sm text-zinc-100">{value}</div>
+            <div className="mt-2 text-sm text-slate-700 dark:text-slate-100">{value}</div>
         </div>
     );
 }
